@@ -46,7 +46,7 @@ async function buscarPedido(id) {
     headers: {
       Authorization: `Bearer ${process.env.ME_TOKEN}`,
       Accept: 'application/json',
-      'User-Agent': `Site Caroline Alaburda (${process.env.ME_CONTATO || 'carolalaburda@gmail.com'})`,
+      'User-Agent': `Site Caroline Alaburda (${process.env.ME_CONTATO || 'suporte.autor@gmail.com'})`,
     },
   });
   if (!r.ok) throw new Error(`Melhor Envio ${r.status}`);
