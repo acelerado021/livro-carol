@@ -70,7 +70,7 @@ function montarEmail(nome, codigo, link) {
 <p style="margin:0 0 16px">Tenho uma boa notícia: o seu pedido acabou de ser postado e já está a caminho de você.</p>
 ${bloco}
 <p style="margin:0 0 16px">Cada página foi escrita com muito carinho, para que você reconheça quem é em Deus e floresça de dentro para fora. Obrigada por levar essa mensagem para a sua casa!</p>
-<p style="margin:0 0 16px"><b>Um convite especial:</b> quando o livro chegar, tire uma foto e me marque no Instagram <b>@caroline.alaburda</b>. Vou amar ver e compartilhar nos stories!</p>
+<p style="margin:0 0 16px"><b>Um convite especial:</b> quando o seu pedido chegar, tire uma foto e me marque no Instagram <b>@caroline.alaburda</b>. Vou amar ver e compartilhar nos stories!</p>
 <p style="margin:0">Com carinho,<br><b>Caroline Alaburda</b></p></div>`;
   return html;
 }
@@ -117,7 +117,7 @@ module.exports = async (req, res) => {
         from: process.env.CONVITE_EMAIL_REMETENTE || 'Caroline Alaburda <onboarding@resend.dev>',
         to: [email],
         reply_to: (process.env.POSVENDA_REPLY_TO || process.env.CONVITE_EMAIL_DESTINO || '').match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g) || undefined,
-        subject: 'Seu livro já está a caminho! 📦',
+        subject: 'Seu pedido já está a caminho! 📦',
         html: montarEmail(primeiroNome(pedido.to.name), codigo, link),
       }),
     });
