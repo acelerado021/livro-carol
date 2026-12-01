@@ -18,7 +18,8 @@ module.exports = async (req, res) => {
     return res.status(500).json({ erro: 'Envio de convites ainda não configurado.' });
   }
   const d = req.body || {};
-  if (d.site) return res.status(200).json({ ok: true }); // campo-isca: robô
+  if (d.hp_conf) { console.log('Convite ignorado: campo-isca preenchido'); return res.status(200).json({ ok: true }); } // campo-isca: robô
+  console.log('Convite recebido', d.igreja, d.cidade);
   const obrig = ['nome', 'tel', 'email', 'igreja', 'cidade', 'tipo'];
   if (obrig.some((k) => !String(d[k] || '').trim()) || !/^\S+@\S+\.\S+$/.test(String(d.email))) {
     return res.status(400).json({ erro: 'Preencha os campos obrigatórios.' });
