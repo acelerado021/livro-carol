@@ -58,7 +58,7 @@ function primeiroNome(nome) {
   return p ? p.charAt(0).toUpperCase() + p.slice(1).toLowerCase() : '';
 }
 
-function montarEmail(nome, codigo, link) {
+function montarEmail(nome, codigo, link, itens = '') {
   const ola = nome ? `Olá, ${esc(nome)}!` : 'Olá!';
   const bloco = codigo
     ? `<p style="margin:0 0 6px"><b>Código de rastreio:</b> ${esc(codigo)}</p>
@@ -68,7 +68,7 @@ function montarEmail(nome, codigo, link) {
   const html = `<div style="font-family:Georgia,serif;font-size:16px;line-height:1.6;color:#2f2b27;max-width:560px;margin:0 auto;padding:24px">
 <p style="margin:0 0 16px">${ola}</p>
 <p style="margin:0 0 16px">Tenho uma boa notícia: o seu pedido acabou de ser postado e já está a caminho de você.</p>
-${bloco}
+${itens}${bloco}
 <p style="margin:0 0 16px">Cada página foi escrita com muito carinho, para que você reconheça quem é em Deus e floresça de dentro para fora. Obrigada por levar essa mensagem para a sua casa!</p>
 <p style="margin:0 0 16px"><b>Um convite especial:</b> quando o seu pedido chegar, tire uma foto e me marque no Instagram <b>@caroline.alaburda</b>. Vou amar ver e compartilhar nos stories!</p>
 <p style="margin:0">Com carinho,<br><b>Caroline Alaburda</b></p></div>`;
@@ -118,7 +118,7 @@ module.exports = async (req, res) => {
         to: [email],
         reply_to: (process.env.POSVENDA_REPLY_TO || process.env.CONVITE_EMAIL_DESTINO || '').match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g) || undefined,
         subject: 'Seu pedido já está a caminho! 📦',
-        html: montarEmail(primeiroNome(pedido.to.name), codigo, link),
+        html: montarEmail(primeiroNome(pedido.to.name), codigo, link, require('../lib/posvenda').itensHtml(pedido)),
       }),
     });
     if (!r.ok) {
