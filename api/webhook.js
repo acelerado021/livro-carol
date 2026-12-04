@@ -41,6 +41,13 @@ module.exports = async (req, res) => {
         // Paga e gera a etiqueta no Melhor Envio, se o envio foi colocado no carrinho.
         const m = /^LIVRO-\d+-([0-9a-f-]{36})$/i.exec(ref);
         if (m && envio.configurado()) {
+          // O mesmo pagamento pode ser avisado mais de uma vez (aviso do link e aviso da conta).
+          // Se o envio já saiu do carrinho, este aviso é repetido: não paga de novo nem reenvia e-mails.
+          const st = await envio.status(m[1]).catch(() => null);
+          if (st && st !== 'pending') {
+            console.log('AVISO REPETIDO ignorado', ref, st);
+            return res.status(200).json({ ok: true, repetido: true });
+          }
           try {
             pedido.etiqueta = await envio.pagarEGerar(m[1]);
             // "Compra confirmada": sempre que o pagamento é aprovado e o pedido está no Melhor Envio.
